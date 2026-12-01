@@ -396,7 +396,7 @@
     color: var(--accent-blue) !important;
   }
 
-  @media (max-width: 768px) {
+  @media screen and (max-width: 768px) {
     body { padding: 15px 10px; }
     .card { padding: 20px; }
     .header-card h1 { font-size: 1.8rem; }
@@ -405,11 +405,17 @@
     .two-column-grid { grid-template-columns: 1fr; }
   }
 
+  @page { size: A4; margin: 10mm; }
+
   @media print {
-    body { padding: 0; }
+    html { font-size: 13px; }
+    body { padding: 0; background: var(--bg-color); }
     .lang-toggle { display: none; }
-    .card { box-shadow: none; break-inside: avoid-page; }
-    .experience-item { break-inside: avoid; }
+    .container { gap: 14px; }
+    .card { box-shadow: none; padding: 20px 24px; }
+    .experience-item, .skill-category, .cert-item, .job-header { break-inside: avoid; }
+    .section-title { break-after: avoid; }
+    .two-column-grid { break-inside: avoid; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 </style>
