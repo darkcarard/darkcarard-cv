@@ -8,12 +8,17 @@ You can view the live interactive web version hosted via GitHub Pages here:
 
 ## 📌 Features
 - **Responsive Layout:** Clean two-column design optimized for both desktop and mobile viewing.
-- **Categorized Technical Stack:** Highlighting Golang, Java, Spring Boot, Architecture Patterns (DDD, Event Sourcing), and AI Engineering.
-- **Certifications & Education:** Verified credentials including EF SET C2 English Proficiency, Meli BeTrainer, AWS, and Unity.
+- **Open Source Projects:** Quipu (spec-driven development for AI coding agents) and go-mock-server.
+- **Categorized Technical Stack:** Highlighting Golang, Java, Spring Boot, Architecture Patterns (DDD, Event Sourcing, Hexagonal), and AI Engineering.
+- **Certifications & Education:** Verified credentials including EF SET C2 English Proficiency, Meli BeTrainer, Anthropic AI Fluency, and Unity.
 
-## 📄 Formats
-- `cv_carlos_ardila_es.html`: Full resume in Spanish.
-- `cv_carlos_ardila_en.html`: Full resume in English.
+## 🌐 Languages
+The resume lives in a single `index.html` with an **EN / ES** switch at the top of the page.
+
+- English: [darkcarard.github.io/darkcarard-cv/?lang=en](https://darkcarard.github.io/darkcarard-cv/?lang=en)
+- Español: [darkcarard.github.io/darkcarard-cv/?lang=es](https://darkcarard.github.io/darkcarard-cv/?lang=es)
+
+Without `?lang=`, the page uses the visitor's last choice or their browser language.
 
 ---
 © 2026 Carlos Javier Ardila Bohórquez.

@@ -4,6 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Carlos Javier Ardila Bohórquez - Resume</title>
+<meta name="description" content="Carlos Javier Ardila Bohórquez — Software Technical Leader | Senior Backend Engineer (Go, Java). Resume in English and Spanish.">
+<script>
+  // Resolve language before first paint: ?lang= → saved choice → browser language.
+  (function () {
+    var lang = null;
+    try { lang = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (lang !== 'en' && lang !== 'es') {
+      try { lang = localStorage.getItem('cv-lang'); } catch (e) {}
+    }
+    if (lang !== 'en' && lang !== 'es') {
+      lang = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+    }
+    document.documentElement.lang = lang;
+  })();
+</script>
 <style>
   :root {
     --bg-color: #0b1120;
@@ -15,7 +30,7 @@
     --accent-indigo: #818cf8;
     --accent-teal: #2dd4bf;
     --accent-glow: rgba(56, 189, 248, 0.12);
-    
+
     /* Category Tag Styles */
     --tag-backend-bg: rgba(56, 189, 248, 0.1);
     --tag-backend-text: #38bdf8;
@@ -40,6 +55,10 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
+  /* Language switching: only the block matching <html lang> is shown */
+  html[lang="en"] [data-lang="es"],
+  html[lang="es"] [data-lang="en"] { display: none !important; }
+
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background-color: var(--bg-color);
@@ -54,6 +73,37 @@
     display: flex;
     flex-direction: column;
     gap: 22px;
+  }
+
+  /* Language toggle */
+  .lang-toggle {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    max-width: 1000px;
+    margin: 0 auto 14px;
+  }
+
+  .lang-toggle button {
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 4px 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .lang-toggle button:hover { border-color: var(--accent-blue); color: var(--text-primary); }
+
+  .lang-toggle button[aria-pressed="true"] {
+    color: var(--accent-blue);
+    background: var(--accent-glow);
+    border-color: rgba(56, 189, 248, 0.5);
   }
 
   .card {
@@ -82,6 +132,7 @@
     color: #ffffff;
     letter-spacing: -0.5px;
     font-weight: 800;
+    line-height: 1.2;
   }
 
   .header-card h2 {
@@ -90,12 +141,13 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1.2px;
+    margin-top: 6px;
   }
 
   .contact-grid {
     display: flex;
     flex-wrap: wrap;
-    gap: 15px 30px;
+    gap: 12px 30px;
     padding-top: 14px;
     border-top: 1px solid var(--card-border);
     font-size: 0.95rem;
@@ -106,6 +158,13 @@
     display: flex;
     align-items: center;
     gap: 8px;
+  }
+
+  .contact-item svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    stroke: var(--text-secondary);
   }
 
   .contact-item a {
@@ -138,7 +197,15 @@
     font-size: 0.98rem;
   }
 
+  p:last-child { margin-bottom: 0; }
+
   p strong, li strong {
+    color: var(--text-primary);
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88em;
     color: var(--text-primary);
   }
 
@@ -177,6 +244,7 @@
     border: 1px solid rgba(56, 189, 248, 0.25);
     padding: 3px 12px;
     border-radius: 20px;
+    white-space: nowrap;
   }
 
   .company {
@@ -185,6 +253,13 @@
     font-weight: 600;
     margin-bottom: 10px;
   }
+
+  .company a {
+    color: var(--accent-indigo);
+    text-decoration: none;
+  }
+
+  .company a:hover { text-decoration: underline; }
 
   ul {
     padding-left: 20px;
@@ -301,7 +376,7 @@
     color: var(--accent-blue);
   }
 
-  .cert-issuer a {
+  .cert-issuer a, .lang-cert a {
     color: var(--accent-blue);
     text-decoration: underline;
   }
@@ -312,42 +387,115 @@
     border-top: 1px solid var(--card-border);
   }
 
+  .lang-box .skill-category-title { color: var(--accent-blue); }
+
+  .lang-box p { margin-bottom: 8px; }
+
+  .lang-cert {
+    font-size: 0.88rem;
+    color: var(--accent-blue) !important;
+  }
+
   @media (max-width: 768px) {
     body { padding: 15px 10px; }
     .card { padding: 20px; }
+    .header-card h1 { font-size: 1.8rem; }
     .job-header { flex-direction: column; }
+    .job-date { white-space: normal; }
     .two-column-grid { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    body { padding: 0; }
+    .lang-toggle { display: none; }
+    .card { box-shadow: none; break-inside: avoid-page; }
+    .experience-item { break-inside: avoid; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 </style>
 </head>
 <body>
 
+<nav class="lang-toggle" aria-label="Language / Idioma">
+  <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+  <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+</nav>
+
 <div class="container">
 
-  <!-- HEADER -->
+  <!-- HEADER (shared) -->
   <header class="card header-card">
     <div>
       <h1>Carlos Javier Ardila Bohórquez</h1>
-      <h2>Software Technical Leader | Senior Software Developer</h2>
+      <h2 data-lang="en">Software Technical Leader | Senior Backend Engineer (Go, Java)</h2>
+      <h2 data-lang="es">Líder Técnico de Software | Ingeniero Backend Senior (Go, Java)</h2>
     </div>
     <div class="contact-grid">
-      <div class="contact-item">📍 Chía, Cundinamarca, Colombia</div>
-      <div class="contact-item">📞 +57 3014671074</div>
-      <div class="contact-item">✉️ <a href="mailto:carlosardilab@gmail.com">carlosardilab@gmail.com</a></div>
-      <div class="contact-item">🔗 <a href="https://linkedin.com/in/darkcarard" target="_blank">linkedin.com/in/darkcarard</a></div>
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        Chía, Cundinamarca, Colombia
+      </div>
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+        <a href="tel:+573014671074">+57 301 467 1074</a>
+      </div>
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        <a href="mailto:carlosardilab@gmail.com">carlosardilab@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <a href="https://linkedin.com/in/darkcarard" target="_blank" rel="noopener">linkedin.com/in/darkcarard</a>
+      </div>
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>
+        <a href="https://github.com/darkcarard" target="_blank" rel="noopener">github.com/darkcarard</a>
+      </div>
     </div>
   </header>
 
+  <!-- ============================ ENGLISH ============================ -->
+
   <!-- SUMMARY -->
-  <section class="card">
+  <section class="card" data-lang="en">
     <div class="section-title">Professional Summary</div>
-    <p>I am a Senior Software Developer and Technical Leader with over 15 years of experience. I have worked extensively with Java, Java EE, Spring Boot, JSF, Hibernate, Golang, REST APIs, and multiple relational (Oracle, MySQL, PostgreSQL, Microsoft SQL Server) and non-relational database engines (MongoDB, Redis). I have a strong track record in agile methodologies, continuous integration and delivery (CI/CD), clean code development, design patterns, clean architectures, and high quality standards.</p>
-    <p>I am a self-taught professional, passionate about continuous learning and knowledge sharing. At <strong>Mercado Libre</strong>, I have led the technical strategy and architecture for large-scale, decentralized, and event-driven financial platforms—applying Domain-Driven Design (DDD) principles, leading the migration from an external processor to our proprietary in-house engine, and contributing to the evolution of the next-generation billing platform.</p>
-    <p>I actively integrate <strong>Artificial Intelligence</strong> into my daily engineering workflow using Prompt Engineering, Spec-Driven Development, Model Context Protocol (MCP), AI agents, and multi-agent environments (Claude, Codex), creating custom skills and plugins to accelerate architectural reviews, code reviews, comprehensive testing, technical documentation, and software delivery.</p>
+    <p>Software Technical Leader and Senior Backend Engineer with 15+ years building and evolving large-scale systems. At <strong>Mercado Libre</strong>, led the technical strategy for migrating the credit card platform from an external processor to the in-house engine, and designed and implemented the high-throughput API that processes the platform's card transactions.</p>
+    <p>Deep experience in distributed, event-driven financial platforms using Domain-Driven Design, Event Storming, Event Modelling and Event Sourcing, with Go, Java, Spring Boot, REST APIs and relational and NoSQL databases (Oracle, PostgreSQL, MySQL, SQL Server, MongoDB, Redis). Strong focus on clean architecture, CI/CD and high quality standards. Self-taught and committed to continuous learning and knowledge sharing.</p>
+    <p>Integrates <strong>Artificial Intelligence</strong> into daily engineering work: Claude, Codex, Model Context Protocol (MCP), AI agents and multi-agent setups, with custom skills and plugins for architecture reviews, code reviews, testing and documentation. Creator of <strong>Quipu</strong>, an open-source spec-driven development tool for AI coding agents.</p>
+  </section>
+
+  <!-- OPEN SOURCE -->
+  <section class="card" data-lang="en">
+    <div class="section-title">Open Source Projects</div>
+
+    <div class="experience-item">
+      <div class="job-header">
+        <span class="job-role">Quipu — Creator &amp; Maintainer</span>
+        <span class="job-date">September 2026 – Present</span>
+      </div>
+      <div class="company">Open source · Go · <a href="https://github.com/darkcarard/quipu-sdd" target="_blank" rel="noopener">github.com/darkcarard/quipu-sdd</a></div>
+      <ul>
+        <li>Designed and built <code>sdd</code>, a single Go binary that manages specs, approval gates, verification, commits and an audit trail while the developer's existing coding agent does the reasoning; agents connect through a local MCP server and skills.</li>
+        <li>Four gated phases (Specify, Plan, Implement, Validate): agents cannot approve their own specs, work runs task by task in isolated git worktrees, and every requirement traces to its design, tasks, commits and tests.</li>
+        <li>Full workflow verified end to end with Claude Code; setup for Codex CLI, Antigravity CLI and any AGENTS.md agent. Apache 2.0.</li>
+      </ul>
+    </div>
+
+    <div class="experience-item">
+      <div class="job-header">
+        <span class="job-role">go-mock-server — Creator</span>
+        <span class="job-date">November 2026 – Present</span>
+      </div>
+      <div class="company">Open source · Go · in development · <a href="https://github.com/darkcarard/go-mock-server" target="_blank" rel="noopener">github.com/darkcarard/go-mock-server</a></div>
+      <ul>
+        <li>High-performance mock server for local development and CI/CD pipelines, with hexagonal architecture, a secured Admin API (API keys, roles, ownership and locking) and mock resolution from an in-memory radix-tree index.</li>
+        <li>Built spec-first with Quipu: every acceptance criterion maps to an automated test and design decisions are recorded as ADRs.</li>
+      </ul>
+    </div>
   </section>
 
   <!-- EXPERIENCE -->
-  <section class="card">
+  <section class="card" data-lang="en">
     <div class="section-title">Professional Experience</div>
 
     <div class="experience-item">
@@ -357,12 +505,14 @@
       </div>
       <div class="company">Mercado Libre</div>
       <ul>
-        <li>Led the technical strategy and guided the migration of the credit card platform from an external processor to the proprietary in-house engine.</li>
-        <li>Directed the end-to-end development lifecycle for the credit card engine's transactional domain—from analysis and design to deployment and maintenance—leveraging distributed systems, event-driven architectures, and highly scalable REST APIs.</li>
-        <li>Applied Domain-Driven Design (DDD), Event Storming, and Event Modelling to support, validate, and evolve platform architectural decisions.</li>
-        <li>Leveraged AI engineering tools to optimize productivity and efficiency across all daily technical workflow responsibilities.</li>
-        <li>Facilitated and spearheaded knowledge-sharing initiatives on architecture, emerging technologies, and engineering best practices across teams.</li>
-        <li>Led and conducted technical interviews and candidate evaluations as part of the engineering recruitment process.</li>
+        <li>Led the technical strategy and migration of the credit card platform from an external processor to the proprietary in-house engine.</li>
+        <li>Directed the end-to-end lifecycle of the credit card engine's transactional domain, from analysis and design to deployment and maintenance, on distributed systems, event-driven architectures and highly scalable REST APIs.</li>
+        <li>Designed and implemented the high-throughput API that processes the platform's card transactions.</li>
+        <li>Applied Domain-Driven Design, Event Storming and Event Modelling to support, validate and evolve architectural decisions, documented as ADRs.</li>
+        <li>Contributed to the evolution of the next-generation billing platform.</li>
+        <li>Brought AI engineering tools (Claude, Codex, MCP, custom skills and plugins) into daily work across reviews, testing and documentation.</li>
+        <li>Led knowledge-sharing on architecture, emerging technologies and engineering practices across teams; certified internal trainer (Meli BeTrainer).</li>
+        <li>Conducted technical interviews and candidate evaluations for engineering hiring.</li>
       </ul>
     </div>
 
@@ -373,9 +523,9 @@
       </div>
       <div class="company">Mercado Libre</div>
       <ul>
-        <li>Designed and developed high-performance backend microservices using Go (Golang).</li>
-        <li>Implemented Event Sourcing patterns and event-driven architectures to ensure maximum system scalability, consistency, and performance.</li>
-        <li>Promoted from Senior Software Engineer to Technical Leader driven by high-impact architectural contributions and demonstrated technical leadership within the team.</li>
+        <li>Designed and developed high-performance backend microservices in Go (Golang).</li>
+        <li>Implemented Event Sourcing and event-driven architectures for scalability, consistency and performance.</li>
+        <li>Promoted to Technical Leader for high-impact architectural contributions and technical leadership within the team.</li>
       </ul>
     </div>
 
@@ -386,9 +536,9 @@
       </div>
       <div class="company">Ceiba Software</div>
       <ul>
-        <li>Designed and defined microservices and integration software architectures for diverse enterprise clients.</li>
-        <li>Guided and mentored engineering teams in adopting clean code practices, design patterns, and high quality standards.</li>
-        <li>Led technical execution and development of core client applications using Java and Spring Boot.</li>
+        <li>Designed microservices and integration architectures for enterprise clients.</li>
+        <li>Mentored engineering teams in clean code, design patterns and high quality standards.</li>
+        <li>Led technical execution and development of core client applications in Java and Spring Boot.</li>
       </ul>
     </div>
 
@@ -399,7 +549,7 @@
       </div>
       <div class="company">Sophos Solutions S.A.S.</div>
       <ul>
-        <li>Developed financial core software solutions utilizing Java, Spring Framework, and service-oriented architectures.</li>
+        <li>Developed financial core software using Java, Spring Framework and service-oriented architectures.</li>
       </ul>
     </div>
 
@@ -408,30 +558,31 @@
         <span class="job-role">Semi-Senior Developer</span>
         <span class="job-date">March 2017 – September 2018</span>
       </div>
-      <div class="company">Gattaca Outsourcing S.A.S (GTK)</div>
+      <div class="company">Gattaca Outsourcing S.A.S. (GTK)</div>
       <ul>
-        <li>Built and maintained enterprise web applications using Java EE, Spring, Hibernate, and relational databases.</li>
+        <li>Built and maintained enterprise web applications with Java EE, Spring, Hibernate and relational databases.</li>
       </ul>
     </div>
 
     <div class="experience-item">
       <div class="job-header">
-        <span class="job-role">Contractor / Software Developer</span>
+        <span class="job-role">Software Developer (Contractor)</span>
         <span class="job-date">August 2007 – December 2016</span>
       </div>
       <div class="company">Superintendencia de Servicios Públicos Domiciliarios</div>
       <ul>
-        <li>Analyzed, designed, developed, and tested enterprise IT software applications under institutional IT management guidelines.</li>
+        <li>Analyzed, designed, developed and tested enterprise software under the institution's IT governance process.</li>
+        <li>Gathered requirements, supported data migrations and production releases, documented each delivery stage and trained end users.</li>
       </ul>
     </div>
   </section>
 
   <!-- SKILLS -->
-  <section class="card">
-    <div class="section-title">Technical Skills & Core Competencies</div>
+  <section class="card" data-lang="en">
+    <div class="section-title">Technical Skills &amp; Core Competencies</div>
     <div class="skills-grid">
       <div class="skill-category">
-        <div class="skill-category-title">Languages & Backend</div>
+        <div class="skill-category-title">Languages &amp; Backend</div>
         <div class="badge-container">
           <span class="badge badge-backend">Go (Golang)</span>
           <span class="badge badge-backend">Java</span>
@@ -443,25 +594,27 @@
         </div>
       </div>
       <div class="skill-category">
-        <div class="skill-category-title">Architecture & Methods</div>
+        <div class="skill-category-title">Architecture &amp; Methods</div>
         <div class="badge-container">
           <span class="badge badge-arch">Domain-Driven Design (DDD)</span>
           <span class="badge badge-arch">Event Storming</span>
           <span class="badge badge-arch">Event Modelling</span>
           <span class="badge badge-arch">Event Sourcing</span>
-          <span class="badge badge-arch">Microservicios</span>
-          <span class="badge badge-arch">Clean Architectures</span>
+          <span class="badge badge-arch">Event-Driven Architecture</span>
+          <span class="badge badge-arch">Microservices</span>
+          <span class="badge badge-arch">Hexagonal Architecture</span>
           <span class="badge badge-arch">Clean Code</span>
         </div>
       </div>
       <div class="skill-category">
         <div class="skill-category-title">AI Engineering</div>
         <div class="badge-container">
+          <span class="badge badge-ai">Spec-Driven Development</span>
           <span class="badge badge-ai">Prompt Engineering</span>
           <span class="badge badge-ai">Model Context Protocol (MCP)</span>
-          <span class="badge badge-ai">Agentes AI</span>
+          <span class="badge badge-ai">AI Agents</span>
           <span class="badge badge-ai">Claude / Codex</span>
-          <span class="badge badge-ai">Skills & Plugins</span>
+          <span class="badge badge-ai">Skills &amp; Plugins</span>
         </div>
       </div>
       <div class="skill-category">
@@ -476,11 +629,248 @@
         </div>
       </div>
       <div class="skill-category">
-        <div class="skill-category-title">Leadership & Strategy</div>
+        <div class="skill-category-title">Leadership &amp; Strategy</div>
+        <div class="badge-container">
+          <span class="badge badge-lead">Technical Leadership</span>
+          <span class="badge badge-lead">Mentoring</span>
+          <span class="badge badge-lead">Code &amp; Architecture Reviews</span>
+          <span class="badge badge-lead">Technical Interviewing</span>
+          <span class="badge badge-lead">ADRs</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION & LANGUAGES + CERTIFICATIONS -->
+  <div class="two-column-grid" data-lang="en">
+
+    <section class="card">
+      <div class="section-title">Education &amp; Languages</div>
+      <div class="job-header">
+        <span class="job-role">Systems Engineering (coursework, not completed)</span>
+      </div>
+      <div class="company">Universidad Nacional Abierta y a Distancia (UNAD)</div>
+
+      <div class="lang-box">
+        <div class="skill-category-title">Languages</div>
+        <p><strong>Spanish:</strong> Native</p>
+        <p><strong>English:</strong> C2 in reading and listening; B1 in speaking and writing</p>
+        <p class="lang-cert">EF SET English Certificate, 77/100, C2 Proficient in reading and listening (2019): <a href="https://cert.efset.org/rBxZ2f" target="_blank" rel="noopener">cert.efset.org/rBxZ2f</a></p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">Certifications</div>
+      <div class="cert-list">
+        <div class="cert-item">
+          <span class="cert-name">Meli BeTrainer (Internal Trainer)</span>
+          <span class="cert-issuer">Mercado Libre · May 2024</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-name">AI Fluency: Framework &amp; Foundations</span>
+          <span class="cert-issuer">Anthropic (Claude Academy)</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-name">AI Prompt Engineering &amp; AI Agents Specialization</span>
+          <span class="cert-issuer">Udemy / DeepLearning.AI</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-name">Spring Boot &amp; Microservices Specialist</span>
+          <span class="cert-issuer">Udemy / Pivotal Standards</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-name">Unity Certified Developer</span>
+          <span class="cert-issuer">Unity Technologies</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-name">AWS Certification — exam scheduled</span>
+          <span class="cert-issuer">Amazon Web Services · December 11, 2026</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============================ ESPAÑOL ============================ -->
+
+  <!-- PERFIL -->
+  <section class="card" data-lang="es">
+    <div class="section-title">Perfil Profesional</div>
+    <p>Líder Técnico de Software e Ingeniero Backend Senior con más de 15 años construyendo y evolucionando sistemas a gran escala. En <strong>Mercado Libre</strong> lideré la estrategia técnica de la migración de la plataforma de tarjetas de crédito desde un procesador externo hacia el motor propio in-house, y diseñé e implementé la API de alto throughput que procesa las transacciones de tarjeta de la plataforma.</p>
+    <p>Amplia experiencia en plataformas financieras distribuidas y orientadas a eventos aplicando Domain-Driven Design, Event Storming, Event Modelling y Event Sourcing, con Go, Java, Spring Boot, APIs REST y bases de datos relacionales y NoSQL (Oracle, PostgreSQL, MySQL, SQL Server, MongoDB, Redis). Fuerte enfoque en arquitectura limpia, CI/CD y altos estándares de calidad. Autodidacta, comprometido con el aprendizaje continuo y con compartir conocimiento.</p>
+    <p>Integro la <strong>Inteligencia Artificial</strong> en mi trabajo diario de ingeniería: Claude, Codex, Model Context Protocol (MCP), agentes de IA y entornos multiagente, con skills y plugins propios para revisiones de arquitectura, revisiones de código, pruebas y documentación. Creador de <strong>Quipu</strong>, una herramienta open source de desarrollo guiado por especificaciones (spec-driven development) para agentes de programación con IA.</p>
+  </section>
+
+  <!-- OPEN SOURCE -->
+  <section class="card" data-lang="es">
+    <div class="section-title">Proyectos Open Source</div>
+
+    <div class="experience-item">
+      <div class="job-header">
+        <span class="job-role">Quipu — Creador y Mantenedor</span>
+        <span class="job-date">Septiembre 2026 – Presente</span>
+      </div>
+      <div class="company">Open source · Go · <a href="https://github.com/darkcarard/quipu-sdd" target="_blank" rel="noopener">github.com/darkcarard/quipu-sdd</a></div>
+      <ul>
+        <li>Diseñé y construí <code>sdd</code>, un único binario en Go que gestiona especificaciones, compuertas de aprobación, verificación, commits y una pista de auditoría, mientras el agente de programación que ya usa el desarrollador hace el razonamiento; los agentes se conectan mediante un servidor MCP local y skills.</li>
+        <li>Cuatro fases con compuertas (Specify, Plan, Implement, Validate): los agentes no pueden aprobar sus propias especificaciones, el trabajo avanza tarea por tarea en git worktrees aislados y cada requisito es trazable a su diseño, tareas, commits y pruebas.</li>
+        <li>Flujo completo verificado de punta a punta con Claude Code; configuración para Codex CLI, Antigravity CLI y cualquier agente compatible con AGENTS.md. Licencia Apache 2.0.</li>
+      </ul>
+    </div>
+
+    <div class="experience-item">
+      <div class="job-header">
+        <span class="job-role">go-mock-server — Creador</span>
+        <span class="job-date">Noviembre 2026 – Presente</span>
+      </div>
+      <div class="company">Open source · Go · en desarrollo · <a href="https://github.com/darkcarard/go-mock-server" target="_blank" rel="noopener">github.com/darkcarard/go-mock-server</a></div>
+      <ul>
+        <li>Servidor de mocks de alto rendimiento para desarrollo local y pipelines de CI/CD, con arquitectura hexagonal, una Admin API segura (API keys, roles, propiedad y bloqueo) y resolución de mocks desde un índice radix-tree en memoria.</li>
+        <li>Construido spec-first con Quipu: cada criterio de aceptación se mapea a una prueba automatizada y las decisiones de diseño quedan registradas como ADRs.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- EXPERIENCIA -->
+  <section class="card" data-lang="es">
+    <div class="section-title">Experiencia Profesional</div>
+
+    <div class="experience-item">
+      <div class="job-header">
+        <span class="job-role">Líder Técnico de Software</span>
+        <span class="job-date">Febrero 2023 – Septiembre 2026</span>
+      </div>
+      <div class="company">Mercado Libre</div>
+      <ul>
+        <li>Lideré la estrategia técnica y la migración de la plataforma de tarjetas de crédito desde un procesador externo hacia el motor propietario in-house.</li>
+        <li>Dirigí el ciclo de vida completo del dominio transaccional del motor de tarjetas de crédito, desde el análisis y diseño hasta el despliegue y mantenimiento, sobre sistemas distribuidos, arquitecturas orientadas a eventos y APIs REST altamente escalables.</li>
+        <li>Diseñé e implementé la API de alto throughput que procesa las transacciones de tarjeta de la plataforma.</li>
+        <li>Apliqué Domain-Driven Design, Event Storming y Event Modelling para respaldar, validar y evolucionar las decisiones de arquitectura, documentadas como ADRs.</li>
+        <li>Contribuí a la evolución de la plataforma de facturación de nueva generación.</li>
+        <li>Incorporé herramientas de ingeniería con IA (Claude, Codex, MCP, skills y plugins propios) al trabajo diario en revisiones, pruebas y documentación.</li>
+        <li>Lideré espacios de transferencia de conocimiento sobre arquitectura, tecnologías emergentes y prácticas de ingeniería entre equipos; formador interno certificado (Meli BeTrainer).</li>
+        <li>Realicé entrevistas técnicas y evaluaciones de candidatos para la contratación de ingenieros.</li>
+      </ul>
+    </div>
+
+    <div class="experience-item">
+      <div class="job-header">
+        <span class="job-role">Sr Software Engineer</span>
+        <span class="job-date">Mayo 2020 – Febrero 2023</span>
+      </div>
+      <div class="company">Mercado Libre</div>
+      <ul>
+        <li>Diseñé y desarrollé microservicios backend de alto rendimiento en Go (Golang).</li>
+        <li>Implementé Event Sourcing y arquitecturas orientadas a eventos para lograr escalabilidad, consistencia y desempeño.</li>
+        <li>Promovido a Líder Técnico por contribuciones de arquitectura de alto impacto y liderazgo técnico dentro del equipo.</li>
+      </ul>
+    </div>
+
+    <div class="experience-item">
+      <div class="job-header">
+        <span class="job-role">Arquitecto Desarrollador</span>
+        <span class="job-date">Mayo 2019 – Mayo 2020</span>
+      </div>
+      <div class="company">Ceiba Software</div>
+      <ul>
+        <li>Diseñé arquitecturas de microservicios e integración para clientes corporativos.</li>
+        <li>Mentoreé equipos de ingeniería en Clean Code, patrones de diseño y altos estándares de calidad.</li>
+        <li>Lideré la ejecución técnica y el desarrollo de aplicaciones clave de clientes en Java y Spring Boot.</li>
+      </ul>
+    </div>
+
+    <div class="experience-item">
+      <div class="job-header">
+        <span class="job-role">Desarrollador Java Senior</span>
+        <span class="job-date">Septiembre 2018 – Mayo 2019</span>
+      </div>
+      <div class="company">Sophos Solutions S.A.S.</div>
+      <ul>
+        <li>Desarrollé software core financiero con Java, Spring Framework y arquitecturas orientadas a servicios.</li>
+      </ul>
+    </div>
+
+    <div class="experience-item">
+      <div class="job-header">
+        <span class="job-role">Desarrollador Semi Senior</span>
+        <span class="job-date">Marzo 2017 – Septiembre 2018</span>
+      </div>
+      <div class="company">Gattaca Outsourcing S.A.S. (GTK)</div>
+      <ul>
+        <li>Construí y mantuve aplicaciones web empresariales con Java EE, Spring, Hibernate y bases de datos relacionales.</li>
+      </ul>
+    </div>
+
+    <div class="experience-item">
+      <div class="job-header">
+        <span class="job-role">Desarrollador de Software (Contratista)</span>
+        <span class="job-date">Agosto 2007 – Diciembre 2016</span>
+      </div>
+      <div class="company">Superintendencia de Servicios Públicos Domiciliarios</div>
+      <ul>
+        <li>Analicé, diseñé, desarrollé y probé software empresarial bajo el proceso de gobierno de TI de la entidad.</li>
+        <li>Levanté requisitos, apoyé migraciones de datos y salidas a producción, documenté cada etapa de entrega y capacité a usuarios finales.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- HABILIDADES -->
+  <section class="card" data-lang="es">
+    <div class="section-title">Habilidades Técnicas y Competencias</div>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <div class="skill-category-title">Lenguajes &amp; Backend</div>
+        <div class="badge-container">
+          <span class="badge badge-backend">Go (Golang)</span>
+          <span class="badge badge-backend">Java</span>
+          <span class="badge badge-backend">Spring Boot</span>
+          <span class="badge badge-backend">APIs REST</span>
+          <span class="badge badge-backend">JSF</span>
+          <span class="badge badge-backend">Hibernate</span>
+          <span class="badge badge-backend">C#</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-category-title">Arquitectura &amp; Métodos</div>
+        <div class="badge-container">
+          <span class="badge badge-arch">Domain-Driven Design (DDD)</span>
+          <span class="badge badge-arch">Event Storming</span>
+          <span class="badge badge-arch">Event Modelling</span>
+          <span class="badge badge-arch">Event Sourcing</span>
+          <span class="badge badge-arch">Arquitectura Orientada a Eventos</span>
+          <span class="badge badge-arch">Microservicios</span>
+          <span class="badge badge-arch">Arquitectura Hexagonal</span>
+          <span class="badge badge-arch">Clean Code</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-category-title">Ingeniería con IA</div>
+        <div class="badge-container">
+          <span class="badge badge-ai">Spec-Driven Development</span>
+          <span class="badge badge-ai">Prompt Engineering</span>
+          <span class="badge badge-ai">Model Context Protocol (MCP)</span>
+          <span class="badge badge-ai">Agentes de IA</span>
+          <span class="badge badge-ai">Claude / Codex</span>
+          <span class="badge badge-ai">Skills &amp; Plugins</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-category-title">Bases de Datos</div>
+        <div class="badge-container">
+          <span class="badge badge-db">MongoDB</span>
+          <span class="badge badge-db">Redis</span>
+          <span class="badge badge-db">PostgreSQL</span>
+          <span class="badge badge-db">MySQL</span>
+          <span class="badge badge-db">Oracle</span>
+          <span class="badge badge-db">SQL Server</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-category-title">Liderazgo &amp; Estrategia</div>
         <div class="badge-container">
           <span class="badge badge-lead">Liderazgo Técnico</span>
           <span class="badge badge-lead">Mentoría</span>
-          <span class="badge badge-lead">Code & Arch Reviews</span>
+          <span class="badge badge-lead">Revisiones de Código y Arquitectura</span>
           <span class="badge badge-lead">Entrevistas Técnicas</span>
           <span class="badge badge-lead">ADRs</span>
         </div>
@@ -488,52 +878,50 @@
     </div>
   </section>
 
-  <!-- TWO-COLUMN GRID: EDUCATION & LANGUAGES + CERTIFICATIONS -->
-  <div class="two-column-grid">
+  <!-- EDUCACIÓN E IDIOMAS + CERTIFICACIONES -->
+  <div class="two-column-grid" data-lang="es">
 
-    <!-- EDUCATION & LANGUAGES CARD -->
     <section class="card">
-      <div class="section-title">Education & Languages</div>
+      <div class="section-title">Educación e Idiomas</div>
       <div class="job-header">
-        <span class="job-role">B.S. in Systems Engineering</span>
-        <span class="job-date">February 2016</span>
+        <span class="job-role">Ingeniería de Sistemas (estudios cursados, no finalizados)</span>
       </div>
       <div class="company">Universidad Nacional Abierta y a Distancia (UNAD)</div>
-      
+
       <div class="lang-box">
-        <div class="skill-category-title" style="color: var(--accent-blue);">Languages</div>
-        <p><strong>Spanish:</strong> Native</p>
-        <p><strong>English:</strong> Advanced / Proficient (C2)</p>
-        <p style="font-size: 0.88rem; color: var(--accent-blue);">
-          📜 EF SET English Certificate C2 Proficient: 
-          <a href="https://cert.efset.org/rBxZ2f" target="_blank">cert.efset.org/rBxZ2f</a>
-        </p>
+        <div class="skill-category-title">Idiomas</div>
+        <p><strong>Español:</strong> Nativo</p>
+        <p><strong>Inglés:</strong> C2 en lectura y escucha; B1 en expresión oral y escrita</p>
+        <p class="lang-cert">Certificado EF SET English, 77/100, C2 Proficient en lectura y escucha (2019): <a href="https://cert.efset.org/rBxZ2f" target="_blank" rel="noopener">cert.efset.org/rBxZ2f</a></p>
       </div>
     </section>
 
-    <!-- CERTIFICATIONS CARD -->
     <section class="card">
-      <div class="section-title">Featured Certifications</div>
+      <div class="section-title">Certificaciones</div>
       <div class="cert-list">
         <div class="cert-item">
-          <span class="cert-name">Meli BeTrainer (Trainer MELI)</span>
-          <span class="cert-issuer">Mercado Libre (May 2024)</span>
+          <span class="cert-name">Meli BeTrainer (Formador Interno)</span>
+          <span class="cert-issuer">Mercado Libre · Mayo 2024</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-name">AI Fluency: Framework &amp; Foundations</span>
+          <span class="cert-issuer">Anthropic (Claude Academy)</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-name">AI Prompt Engineering &amp; AI Agents Specialization</span>
+          <span class="cert-issuer">Udemy / DeepLearning.AI</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-name">Spring Boot &amp; Microservices Specialist</span>
+          <span class="cert-issuer">Udemy / Pivotal Standards</span>
         </div>
         <div class="cert-item">
           <span class="cert-name">Unity Certified Developer</span>
           <span class="cert-issuer">Unity Technologies</span>
         </div>
         <div class="cert-item">
-          <span class="cert-name">AWS Certified Cloud Practitioner / Solutions Architect</span>
-          <span class="cert-issuer">Amazon Web Services</span>
-        </div>
-        <div class="cert-item">
-          <span class="cert-name">Spring Boot & Microservices Specialist</span>
-          <span class="cert-issuer">Udemy / Pivotal Standards</span>
-        </div>
-        <div class="cert-item">
-          <span class="cert-name">AI Prompt Engineering & AI Agents Specialization</span>
-          <span class="cert-issuer">Udemy / DeepLearning.AI</span>
+          <span class="cert-name">Certificación AWS — examen programado</span>
+          <span class="cert-issuer">Amazon Web Services · 11 de diciembre de 2026</span>
         </div>
       </div>
     </section>
@@ -541,6 +929,40 @@
   </div>
 
 </div>
+
+<script>
+  (function () {
+    var titles = {
+      en: 'Carlos Javier Ardila Bohórquez - Resume',
+      es: 'Carlos Javier Ardila Bohórquez - Hoja de Vida'
+    };
+    var buttons = document.querySelectorAll('[data-set-lang]');
+
+    function apply(lang, persist) {
+      document.documentElement.lang = lang;
+      document.title = titles[lang];
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].setAttribute('aria-pressed', String(buttons[i].getAttribute('data-set-lang') === lang));
+      }
+      if (persist) {
+        try { localStorage.setItem('cv-lang', lang); } catch (e) {}
+        try {
+          var url = new URL(location.href);
+          url.searchParams.set('lang', lang);
+          history.replaceState(null, '', url);
+        } catch (e) {}
+      }
+    }
+
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function () {
+        apply(this.getAttribute('data-set-lang'), true);
+      });
+    }
+
+    apply(document.documentElement.lang === 'es' ? 'es' : 'en', false);
+  })();
+</script>
 
 </body>
 </html>
